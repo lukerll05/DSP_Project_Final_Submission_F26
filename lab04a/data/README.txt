@@ -1,0 +1,1 @@
+This folder is for input data files to be used by the main script. 
