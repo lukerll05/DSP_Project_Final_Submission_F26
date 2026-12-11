@@ -1,0 +1,5 @@
+# Matlab nonsense
+*.asv
+
+# Mac nonsense
+.DS_Store
