@@ -1,4 +1,4 @@
-# ECE6530 DSP Fa26 Project
+# ECE6530 DSP Fa26 Project | Group 1
 ## Digital Synthesis of Music and Speech
 
 ECE6530 is a first course in digital signal processing.
