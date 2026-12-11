@@ -1,5 +1,10 @@
 # Matlab nonsense
 *.asv
+*.m~
+*.autosave
 
 # Mac nonsense
 .DS_Store
+
+# Windows nonsense
+Thumbs.db
