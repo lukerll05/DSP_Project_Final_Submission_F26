@@ -1,0 +1,783 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>Lab 4 - Question 4 - Tate Abercrombie</title>
+<meta name="generator" content="MATLAB 24.2">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-12-11">
+<meta name="DC.source" content="Q4.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h1>Lab 4 - Question 4 - Tate Abercrombie</h1>
+<!--introduction-->
+<!--/introduction-->
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">4 Lab Exercise: Synthesis of Musical Notes</a>
+</li>
+<li>
+<a href="#2">4.1 Spectrogram of the Music</a>
+</li>
+<li>
+<a href="#3">4.2 Fugue #2 for the Well-Tempered Clavier</a>
+</li>
+<li>
+<a href="#4">4.3 Data File for Notes</a>
+</li>
+<li>
+<a href="#5">4.3.1 Timing</a>
+</li>
+<li>
+<a href="#6">4.4 Musical Tweaks</a>
+</li>
+<li>
+<a href="#7">4.4 Musical Tweaks: ADSR envelope</a>
+</li>
+<li>
+<a href="#8">4.4 Musical Tweaks: harmonics</a>
+</li>
+<li>
+<a href="#9">4.4 Musical Tweaks: harmonic decay</a>
+</li>
+<li>
+<a href="#10">4.5 Programming Tips</a>
+</li>
+<li>
+<a href="#11">4.5.1 key2note: pure sinusoids [LISTEN]</a>
+</li>
+<li>
+<a href="#12">4.5.1 key2note: waveform of the song (4d)</a>
+</li>
+<li>
+<a href="#13">4.5.1 key2note: a few periods of three notes (4d)</a>
+</li>
+<li>
+<a href="#14">4.5.1 key2note: transposed down for visibility (4d)</a>
+</li>
+<li>
+<a href="#15">4.5.1 key2note: spectrogram (4e)</a>
+</li>
+<li>
+<a href="#16">4.5.2 key3note: envelope [LISTEN]</a>
+</li>
+<li>
+<a href="#17">4.5.3 key4note: 5 harmonics [LISTEN]</a>
+</li>
+<li>
+<a href="#18">4.5.4 key5note: 10 harmonics with their own decay [LISTEN]</a>
+</li>
+<li>
+<a href="#19">4.5.5 key6note: detuned strings [LISTEN]</a>
+</li>
+<li>
+<a href="#20">4.5.5 key6note: higher sample rate [LISTEN]</a>
+</li>
+<li>
+<a href="#21">4.5.5 key6note: higher sample rate with reverb [LISTEN]</a>
+</li>
+</ul>
+</div>
+<h2 id="1">4 Lab Exercise: Synthesis of Musical Notes</h2>
+<pre class="codeinput">
+<span class="comment">% (a) Determine a sampling frequency that will be used to play out the sound through the D-to-A system of</span>
+<span class="comment">%     the computer. This will dictate the time Ts between samples of the sinusoids.</span>
+<span class="comment">%     -&gt; fs is the second argument of final_synth, see 4.5</span>
+
+<span class="comment">% (b) Determine the total time duration needed for each note, and also determine the frequency (in hertz)</span>
+<span class="comment">%     for each note (see Fig. 2 and the discussion of the well-tempered scale in the warm-up.) A data</span>
+<span class="comment">%     file called bach fugue.mat is provided with this information stored in MATLAB structures; this</span>
+<span class="comment">%     contains the portion of the piece needed for this lab. A second file called bach fugue short.mat</span>
+<span class="comment">%     has the same information for the first few measures of the piece; you may find this useful for initial</span>
+<span class="comment">%     debugging.</span>
+<span class="comment">%     -&gt; see 4.3</span>
+
+<span class="comment">% (c) Synthesize the waveform as a combination of sinusoids, and play it out through the computer's built-in</span>
+<span class="comment">%     speaker or headphones using soundsc().</span>
+<span class="comment">%     -&gt; see 4.5.1</span>
+
+<span class="comment">% (d) Make a plot of a few periods of two or three of the sinusoids to illustrate that you have the correct</span>
+<span class="comment">%     frequency (or period) for each note.</span>
+<span class="comment">%     -&gt; see 4.5.1</span>
+
+<span class="comment">% (e) Include a spectrogram image of a portion of your synthesized music, probably about 1 or 2 secs,</span>
+<span class="comment">%     so that you can illustrate the fact that you have all the different notes. This piece has many</span>
+<span class="comment">%     sixteenth notes, so a window length of 512 might be the best choice for specgram().</span>
+<span class="comment">%     -&gt; see 4.5.1</span>
+</pre>
+<h2 id="2">4.1 Spectrogram of the Music</h2>
+<p>Musical notation is a time-frequency representation of the song The spectrogram computes one from the signal itself specgram() or plotspec(), see show_spectrogram.m musicgui.m is a GUI that shows the spectrogram with the notation (not used)</p>
+<h2 id="3">4.2 Fugue #2 for the Well-Tempered Clavier</h2>
+<p>We must synthesize the entire portion of the fugue given in bach_fugue.mat using sinusoids at 11025 samples/sec (a lower rate could be used if memory is limited)</p>
+<h2 id="4">4.3 Data File for Notes</h2>
+<pre class="codeinput">
+<span class="comment">% bach_fugue.mat has the note number and duration data for the Fugue piece.</span>
+
+<span class="comment">% Load the binary file in</span>
+load <span class="string">bach_fugue.mat</span>;
+
+whos <span class="string">theVoices</span>
+
+num_melodies = length(theVoices)
+
+<span class="comment">% Each struct has this data</span>
+<span class="comment">% theVoices(i).noteNumbers = [ # # # # ... ] % Key Number</span>
+<span class="comment">% theVoices(i).startPulses = [ # # # # ... ] % Starting Pulse</span>
+<span class="comment">% theVoices(i).durations = [ # # # # ... ] % Duration in Pulses</span>
+
+<span class="comment">% The value of voices(i).noteNumbers(j) is a single note's key number.</span>
+<span class="comment">% There are four pulses per quarter note</span>
+<span class="comment">% The start pulse and pulse duration are given in the struct</span>
+
+<span class="comment">% C means "common time" meaning there are 4 beats</span>
+<span class="comment">% per measure and a quarter note is one beat</span>
+
+<span class="comment">% Example from the lab: the C in the first measure</span>
+theVoices(1).noteNumbers(6)
+theVoices(1).durations(6)
+theVoices(1).startPulses(6)
+</pre>
+<pre class="codeoutput">  Name           Size            Bytes  Class     Attributes
+
+  theVoices      1x3              9335  struct              
+
+
+num_melodies =
+
+     3
+
+
+ans =
+
+    52
+
+
+ans =
+
+     1
+
+
+ans =
+
+    11
+
+</pre>
+<h2 id="5">4.3.1 Timing</h2>
+<p>The bpm is a global parameter that relates the pulses to time (final_synth.m uses bpm = 120)</p>
+<pre class="codeinput">bpm = 120;
+
+<span class="comment">% A sequencer is software that lets musicians modify and playback notes.</span>
+<span class="comment">% The timing resolution of a sequencer is pulses per quarter note.</span>
+<span class="comment">% We will be using PPQ = 4 per quarter note</span>
+
+beats_per_second = bpm/60;
+seconds_per_beat = 1/beats_per_second;
+seconds_per_pulse = seconds_per_beat / 4
+
+<span class="comment">% We can indicate note length with numbers</span>
+<span class="comment">% 1 = whole note</span>
+<span class="comment">% 2 = half note</span>
+<span class="comment">% 4 = quarter note</span>
+<span class="comment">% 8 = eighth note</span>
+<span class="comment">% 16 = sixteenth note</span>
+<span class="comment">% 12 = single triplet</span>
+<span class="comment">% 0.5 = two whole notes</span>
+
+<span class="comment">% Short pauses between notes sound more natural, an envelope can do this too</span>
+</pre>
+<pre class="codeoutput">
+seconds_per_pulse =
+
+    0.1250
+
+</pre>
+<h2 id="6">4.4 Musical Tweaks</h2>
+<p>Pure sinusoids sound artificial, so we add some tweaks Envelope E(t) so the note fades in and out: x(t) = E(t) cos(2*pi*f*t + phi) ADSR: attack, delay, sustain, release (envelope.m) Harmonics, with smaller amplitudes than the fundamental Too many harmonics can go over fs/2 and alias, so they are skipped Other things: relative timing, rests, relative amplitudes</p>
+<h2 id="7">4.4 Musical Tweaks: ADSR envelope</h2>
+<pre class="codeinput">fs = 11025;
+dur = 0.5;          <span class="comment">% sustain portion of the note (s)</span>
+f_demo = 12;        <span class="comment">% lowered so the cycles are visible</span>
+ee = envelope(dur, fs);
+te = (0:length(ee)-1)/fs;
+note = cos(2*pi*f_demo*te) .* ee;
+
+a_end = 0.003;      <span class="comment">% attack length used in envelope.m</span>
+r_beg = a_end + dur;
+
+figure
+subplot(2,1,1);
+plot(te, ee, <span class="string">"LineWidth"</span>, 3); hold <span class="string">on</span>;
+xline(a_end, <span class="string">"--"</span>, <span class="string">"Attack ends"</span>);
+xline(r_beg, <span class="string">"--"</span>, <span class="string">"Release (note off)"</span>);
+xlabel(<span class="string">"Time (s)"</span>); ylabel(<span class="string">"Amplitude"</span>);
+title(<span class="string">"ADSR envelope (envelope.m): 3 ms attack, exponential decay, 80 ms release"</span>);
+xlim([0 te(end)]); ylim([0 1.1]); grid <span class="string">on</span>;
+
+subplot(2,1,2);
+plot(te, note, <span class="string">"LineWidth"</span>, 3); hold <span class="string">on</span>;
+plot(te, ee, <span class="string">"r--"</span>, <span class="string">"LineWidth"</span>, 2);
+plot(te, -ee, <span class="string">"r--"</span>, <span class="string">"LineWidth"</span>, 2);
+xline(r_beg, <span class="string">"--"</span>, <span class="string">"Release (note off)"</span>);
+xlabel(<span class="string">"Time (s)"</span>); ylabel(<span class="string">"Amplitude"</span>);
+title(<span class="string">"key3note: sinusoid multiplied by the envelope (f lowered to 12 Hz)"</span>);
+legend(<span class="string">"Note"</span>, <span class="string">"Envelope"</span>, <span class="string">"Location"</span>, <span class="string">"northeast"</span>);
+xlim([0 te(end)]); ylim([-1.1 1.1]); grid <span class="string">on</span>;
+</pre>
+<img vspace="5" hspace="5" src="Q4_01.png" alt=""> <h2 id="8">4.4 Musical Tweaks: harmonics</h2>
+<pre class="codeinput">fs = 44100;         <span class="comment">% high rate so no harmonics are cut off by Nyquist</span>
+key = 40;           <span class="comment">% C4</span>
+f0 = 440 * 2^((key-49)/12);
+<span class="comment">% first 50 ms only, the higher harmonics of key5note decay quickly</span>
+first = round(0.05*fs);
+
+figure
+subplot(2,1,1);
+x = key4note(1, key, 1, fs);
+[f, mag] = mag_spectrum(x(1:first), fs);
+plot(f, mag / max(mag), <span class="string">"LineWidth"</span>, 1); hold <span class="string">on</span>;
+stem((1:5)*f0, [1 1/2 1/3 1/4 1/5], <span class="string">"r"</span>, <span class="string">"filled"</span>, <span class="string">"LineStyle"</span>, <span class="string">"none"</span>);
+xlim([0 12*f0]); ylim([0 1.1]); grid <span class="string">on</span>;
+xlabel(<span class="string">"Frequency (Hz)"</span>); ylabel(<span class="string">"Normalized magnitude"</span>);
+title(sprintf(<span class="string">"key4note: C4, f_0 = %.1f Hz, 5 harmonics with amplitudes 1/k"</span>, f0));
+legend(<span class="string">"Measured spectrum"</span>, <span class="string">"Designed amplitude (1/k)"</span>);
+
+subplot(2,1,2);
+x = key5note(1, key, 1, fs);
+[f, mag] = mag_spectrum(x(1:first), fs);
+plot(f, mag / max(mag), <span class="string">"LineWidth"</span>, 1); hold <span class="string">on</span>;
+stem((1:10)*f0, 1./(1:10).^2, <span class="string">"r"</span>, <span class="string">"filled"</span>, <span class="string">"LineStyle"</span>, <span class="string">"none"</span>);
+xlim([0 12*f0]); ylim([0 1.1]); grid <span class="string">on</span>;
+xlabel(<span class="string">"Frequency (Hz)"</span>); ylabel(<span class="string">"Normalized magnitude"</span>);
+title(<span class="string">"key5note: 10 harmonics with amplitudes 1/k^2"</span>);
+legend(<span class="string">"Measured spectrum"</span>, <span class="string">"Designed amplitude (1/k^2)"</span>);
+</pre>
+<img vspace="5" hspace="5" src="Q4_02.png" alt=""> <h2 id="9">4.4 Musical Tweaks: harmonic decay</h2>
+<p>key5note instead of key6note, the detuned strings of key6note beat against each other and would mix into the decay curves</p>
+<pre class="codeinput">fs = 44100;
+key = 40;
+f0 = 440 * 2^((key-49)/12);
+x = key5note(1, key, 3, fs);
+
+win_len = round(0.1*fs);        <span class="comment">% 100 ms analysis window</span>
+times = [0 0.25 0.5 1 2];       <span class="comment">% window start times (s)</span>
+colors = parula(numel(times)+1);
+
+figure
+ref = [];
+<span class="keyword">for</span> i = 1:numel(times)
+    i0 = round(times(i)*fs) + 1;
+    seg = x(i0 : i0+win_len-1);
+    [f, mag] = mag_spectrum(seg, fs);
+    <span class="keyword">if</span> isempty(ref), ref = max(mag); <span class="keyword">end</span>   <span class="comment">% normalize to the first window's peak</span>
+    plot(f, 20*log10(mag/ref + 1e-12), <span class="string">"Color"</span>, colors(i,:), <span class="string">"LineWidth"</span>, 1.3); hold <span class="string">on</span>;
+<span class="keyword">end</span>
+xlim([0 11*f0]); ylim([-90 5]); grid <span class="string">on</span>;
+xticks((1:10)*f0); xticklabels(compose(<span class="string">"%d"</span>, round((1:10)*f0)));
+xlabel(<span class="string">"Frequency (Hz)  [ticks at harmonics k \cdot f_0]"</span>);
+ylabel(<span class="string">"Magnitude (dB, relative to the first window's peak)"</span>);
+title(<span class="string">"key5note: C4 spectrum over time, higher harmonics decay faster"</span>);
+legend(compose(<span class="string">"t = %.2f s"</span>, times), <span class="string">"Location"</span>, <span class="string">"northeast"</span>);
+</pre>
+<img vspace="5" hspace="5" src="Q4_03.png" alt=""> <h2 id="10">4.5 Programming Tips</h2>
+<p>Each version of the note builder has the same form xx = key#note(X, keynum, dur, fs), so final_synth.m can use any of them Chords are made by adding the signal vectors of the notes final_synth(note_builder, fs) adds up every note of every voice It loads bach_fugue.mat by default, final_synth(note_builder, fs, "bach_fugue_short.mat") is for debugging play_sound(xx, fs, "name.wav") plays the song and saves a wav file Each version below adds one thing to the one before it: 4.5.1 key2note: pure sinusoid 4.5.2 key3note: + envelope 4.5.3 key4note: + 5 harmonics 4.5.4 key5note: 10 harmonics, each with its own decay 4.5.5 key6note: + detuned strings, 44100 Hz, reverb 4.5.6 key7note: + inharmonicity, two stage decay, hammer noise</p>
+<pre class="codeinput">
+<span class="comment">% Sound evaluation criteria</span>
+<span class="comment">% Poor: no bass notes, or treble and bass not synchronized, many wrong notes</span>
+<span class="comment">% OK: basic sinusoidal synthesis, including the bass, with only a few errors</span>
+<span class="comment">% Good: bass and treble in sync, few errors, one or two special features</span>
+<span class="comment">% Excellent: enjoyable sound, good use of extra features</span>
+</pre>
+<h2 id="11">4.5.1 key2note: pure sinusoids [LISTEN]</h2>
+<pre class="codeinput">fs = 11025;
+mm = final_synth(@key2note, fs);
+play_sound(mm, fs, <span class="string">"fugue_raw.wav"</span>);
+</pre>
+<img vspace="5" hspace="5" src="Q4_04.png" alt=""> <h2 id="12">4.5.1 key2note: waveform of the song (4d)</h2>
+<p>first measures only (bach_fugue_short.mat) so the plot is readable</p>
+<pre class="codeinput">fs = 11025;
+mm = final_synth(@key2note, fs, <span class="string">"bach_fugue_short.mat"</span>);
+mm = mm / max(abs(mm));
+t = (0:length(mm)-1)/fs;
+note_starts = note_start_times(<span class="string">"bach_fugue_short.mat"</span>, fs);
+
+figure(<span class="string">"Position"</span>, [100 100 1200 400]);
+plot(t, mm); hold <span class="string">on</span>;
+xline(note_starts, <span class="string">"k-"</span>, <span class="string">"LineWidth"</span>, 2);     <span class="comment">% solid line at each note start</span>
+xlabel(<span class="string">"Time (s)"</span>); ylabel(<span class="string">"Amplitude"</span>);
+title(<span class="string">"key2note: Fugue built from pure sinusoids (actual frequencies)"</span>);
+xlim([0 t(end)]); grid <span class="string">on</span>;
+</pre>
+<img vspace="5" hspace="5" src="Q4_05.png" alt=""> <h2 id="13">4.5.1 key2note: a few periods of three notes (4d)</h2>
+<pre class="codeinput">fs = 11025;
+mm = final_synth(@key2note, fs, <span class="string">"bach_fugue_short.mat"</span>);
+mm = mm / max(abs(mm));
+t = (0:length(mm)-1)/fs;
+
+<span class="comment">% start time (s), piano key number</span>
+zooms = [0.30 52;
+         0.80 47;
+         4.02 43];
+note_names = [<span class="string">"C5"</span>, <span class="string">"G4"</span>, <span class="string">"D#4"</span>];
+
+figure(<span class="string">"Position"</span>, [100 100 1200 700]);
+<span class="keyword">for</span> i = 1:size(zooms, 1)
+    subplot(size(zooms, 1), 1, i);
+    plot(t, mm, <span class="string">"LineWidth"</span>, 3);
+    fk = 440 * 2^((zooms(i,2)-49)/12);
+    xlim(zooms(i,1) + [0 0.008]); ylim([-0.6 0.6]); grid <span class="string">on</span>;
+    xlabel(<span class="string">"Time (s)"</span>); ylabel(<span class="string">"Amplitude"</span>);
+    title(sprintf(<span class="string">"t = %.2f s: key %d (%s), f = %.1f Hz, period = %.2f ms"</span>, <span class="keyword">...</span>
+        zooms(i,1), zooms(i,2), note_names(i), fk, 1000/fk));
+<span class="keyword">end</span>
+</pre>
+<img vspace="5" hspace="5" src="Q4_06.png" alt=""> <h2 id="14">4.5.1 key2note: transposed down for visibility (4d)</h2>
+<p>every note down 5 octaves (f / 32) so individual cycles are visible timing, note lengths and relative pitch are unchanged</p>
+<pre class="codeinput">fs = 11025;
+octaves_down = 5;
+slow_builder = @(X, keynum, dur, fs_) key2note(X, keynum - 12*octaves_down, dur, fs_);
+mm_slow = final_synth(slow_builder, fs, <span class="string">"bach_fugue_short.mat"</span>);
+mm_slow = mm_slow / max(abs(mm_slow));
+t_slow = (0:length(mm_slow)-1)/fs;
+note_starts = note_start_times(<span class="string">"bach_fugue_short.mat"</span>, fs);
+
+figure(<span class="string">"Position"</span>, [100 100 1600 450]);
+plot(t_slow, mm_slow, <span class="string">"LineWidth"</span>, 2); hold <span class="string">on</span>;
+xline(note_starts, <span class="string">"k-"</span>, <span class="string">"LineWidth"</span>, 2);
+xlabel(<span class="string">"Time (s)"</span>); ylabel(<span class="string">"Amplitude"</span>);
+title(sprintf(<span class="string">"key2note: Fugue transposed down %d octaves (f / %d) for visibility"</span>, <span class="keyword">...</span>
+    octaves_down, 2^octaves_down));
+xlim([0 t_slow(end)]); ylim([-1.1 1.1]); grid <span class="string">on</span>;
+</pre>
+<img vspace="5" hspace="5" src="Q4_07.png" alt=""> <h2 id="15">4.5.1 key2note: spectrogram (4e)</h2>
+<p>first 2 seconds, zoomed in on the notes</p>
+<pre class="codeinput">fs = 11025;
+mm = final_synth(@key2note, fs);
+
+show_spectrogram(mm, fs, 512);
+xlim([0 2]); ylim([0 1500]);
+title(<span class="string">"Spectrogram of the Fugue (key2note), first 2 seconds"</span>);
+</pre>
+<img vspace="5" hspace="5" src="Q4_08.png" alt=""> <h2 id="16">4.5.2 key3note: envelope [LISTEN]</h2>
+<pre class="codeinput">fs = 11025;
+mm = final_synth(@key3note, fs);
+play_sound(mm, fs, <span class="string">"fugue_envelope.wav"</span>);
+</pre>
+<img vspace="5" hspace="5" src="Q4_09.png" alt=""> <h2 id="17">4.5.3 key4note: 5 harmonics [LISTEN]</h2>
+<pre class="codeinput">fs = 11025;
+mm = final_synth(@key4note, fs);
+play_sound(mm, fs, <span class="string">"fugue_harmonics_5.wav"</span>);
+</pre>
+<h2 id="18">4.5.4 key5note: 10 harmonics with their own decay [LISTEN]</h2>
+<pre class="codeinput">fs = 11025;
+mm = final_synth(@key5note, fs);
+play_sound(mm, fs, <span class="string">"fugue_harmonics.wav"</span>);
+</pre>
+<h2 id="19">4.5.5 key6note: detuned strings [LISTEN]</h2>
+<pre class="codeinput">fs = 11025;
+mm = final_synth(@key6note, fs);
+play_sound(mm, fs, <span class="string">"fugue_detuning.wav"</span>);
+</pre>
+<h2 id="20">4.5.5 key6note: higher sample rate [LISTEN]</h2>
+<p>at 11025 Hz Nyquist is about 5.5 kHz so the upper harmonics of the higher notes were dropped, at 44100 Hz all 10 harmonics are kept</p>
+<pre class="codeinput">fs = 44100;
+mm = final_synth(@key6note, fs);
+play_sound(mm, fs, <span class="string">"fugue_sample_rate.wav"</span>);
+</pre>
+<img vspace="5" hspace="5" src="Q4_10.png" alt=""> <h2 id="21">4.5.5 key6note: higher sample rate with reverb [LISTEN]</h2>
+<pre class="codeinput">fs = 44100;
+mm = final_synth(@key6note, fs);
+mm_rev = add_reverb(mm, fs);
+play_sound(mm_rev, fs, <span class="string">"fugue_reverb.wav"</span>);
+</pre>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2024b</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% Lab 4 - Question 4 - Tate Abercrombie
+
+%% 4 Lab Exercise: Synthesis of Musical Notes
+
+% (a) Determine a sampling frequency that will be used to play out the sound through the D-to-A system of
+%     the computer. This will dictate the time Ts between samples of the sinusoids.
+%     -> fs is the second argument of final_synth, see 4.5
+
+% (b) Determine the total time duration needed for each note, and also determine the frequency (in hertz)
+%     for each note (see Fig. 2 and the discussion of the well-tempered scale in the warm-up.) A data
+%     file called bach fugue.mat is provided with this information stored in MATLAB structures; this
+%     contains the portion of the piece needed for this lab. A second file called bach fugue short.mat
+%     has the same information for the first few measures of the piece; you may find this useful for initial
+%     debugging.
+%     -> see 4.3
+
+% (c) Synthesize the waveform as a combination of sinusoids, and play it out through the computer's built-in
+%     speaker or headphones using soundsc().
+%     -> see 4.5.1
+
+% (d) Make a plot of a few periods of two or three of the sinusoids to illustrate that you have the correct
+%     frequency (or period) for each note.
+%     -> see 4.5.1
+
+% (e) Include a spectrogram image of a portion of your synthesized music, probably about 1 or 2 secs,
+%     so that you can illustrate the fact that you have all the different notes. This piece has many
+%     sixteenth notes, so a window length of 512 might be the best choice for specgram().
+%     -> see 4.5.1
+
+%% 4.1 Spectrogram of the Music
+% Musical notation is a time-frequency representation of the song
+% The spectrogram computes one from the signal itself
+% specgram() or plotspec(), see show_spectrogram.m
+% musicgui.m is a GUI that shows the spectrogram with the notation (not used)
+
+%% 4.2 Fugue #2 for the Well-Tempered Clavier
+% We must synthesize the entire portion of the fugue given in
+% bach_fugue.mat using sinusoids at 11025 samples/sec
+% (a lower rate could be used if memory is limited)
+
+%% 4.3 Data File for Notes
+
+% bach_fugue.mat has the note number and duration data for the Fugue piece.
+
+% Load the binary file in
+load bach_fugue.mat;
+
+whos theVoices
+
+num_melodies = length(theVoices)
+
+% Each struct has this data
+% theVoices(i).noteNumbers = [ # # # # ... ] % Key Number
+% theVoices(i).startPulses = [ # # # # ... ] % Starting Pulse
+% theVoices(i).durations = [ # # # # ... ] % Duration in Pulses
+
+% The value of voices(i).noteNumbers(j) is a single note's key number.
+% There are four pulses per quarter note
+% The start pulse and pulse duration are given in the struct
+
+% C means "common time" meaning there are 4 beats
+% per measure and a quarter note is one beat
+
+% Example from the lab: the C in the first measure
+theVoices(1).noteNumbers(6)
+theVoices(1).durations(6)
+theVoices(1).startPulses(6)
+
+%% 4.3.1 Timing
+% The bpm is a global parameter that relates the pulses to time
+% (final_synth.m uses bpm = 120)
+bpm = 120;
+
+% A sequencer is software that lets musicians modify and playback notes.
+% The timing resolution of a sequencer is pulses per quarter note.
+% We will be using PPQ = 4 per quarter note
+
+beats_per_second = bpm/60;
+seconds_per_beat = 1/beats_per_second;
+seconds_per_pulse = seconds_per_beat / 4
+
+% We can indicate note length with numbers
+% 1 = whole note
+% 2 = half note
+% 4 = quarter note
+% 8 = eighth note
+% 16 = sixteenth note
+% 12 = single triplet
+% 0.5 = two whole notes
+
+% Short pauses between notes sound more natural, an envelope can do this too
+
+%% 4.4 Musical Tweaks
+% Pure sinusoids sound artificial, so we add some tweaks
+% Envelope E(t) so the note fades in and out: x(t) = E(t) cos(2*pi*f*t + phi)
+% ADSR: attack, delay, sustain, release (envelope.m)
+% Harmonics, with smaller amplitudes than the fundamental
+% Too many harmonics can go over fs/2 and alias, so they are skipped
+% Other things: relative timing, rests, relative amplitudes
+
+%% 4.4 Musical Tweaks: ADSR envelope
+fs = 11025;
+dur = 0.5;          % sustain portion of the note (s)
+f_demo = 12;        % lowered so the cycles are visible
+ee = envelope(dur, fs);
+te = (0:length(ee)-1)/fs;
+note = cos(2*pi*f_demo*te) .* ee;
+
+a_end = 0.003;      % attack length used in envelope.m
+r_beg = a_end + dur;
+
+figure
+subplot(2,1,1);
+plot(te, ee, "LineWidth", 3); hold on;
+xline(a_end, "REPLACE_WITH_DASH_DASH", "Attack ends");
+xline(r_beg, "REPLACE_WITH_DASH_DASH", "Release (note off)");
+xlabel("Time (s)"); ylabel("Amplitude");
+title("ADSR envelope (envelope.m): 3 ms attack, exponential decay, 80 ms release");
+xlim([0 te(end)]); ylim([0 1.1]); grid on;
+
+subplot(2,1,2);
+plot(te, note, "LineWidth", 3); hold on;
+plot(te, ee, "rREPLACE_WITH_DASH_DASH", "LineWidth", 2);
+plot(te, -ee, "rREPLACE_WITH_DASH_DASH", "LineWidth", 2);
+xline(r_beg, "REPLACE_WITH_DASH_DASH", "Release (note off)");
+xlabel("Time (s)"); ylabel("Amplitude");
+title("key3note: sinusoid multiplied by the envelope (f lowered to 12 Hz)");
+legend("Note", "Envelope", "Location", "northeast");
+xlim([0 te(end)]); ylim([-1.1 1.1]); grid on;
+
+%% 4.4 Musical Tweaks: harmonics
+fs = 44100;         % high rate so no harmonics are cut off by Nyquist
+key = 40;           % C4
+f0 = 440 * 2^((key-49)/12);
+% first 50 ms only, the higher harmonics of key5note decay quickly
+first = round(0.05*fs);
+
+figure
+subplot(2,1,1);
+x = key4note(1, key, 1, fs);
+[f, mag] = mag_spectrum(x(1:first), fs);
+plot(f, mag / max(mag), "LineWidth", 1); hold on;
+stem((1:5)*f0, [1 1/2 1/3 1/4 1/5], "r", "filled", "LineStyle", "none");
+xlim([0 12*f0]); ylim([0 1.1]); grid on;
+xlabel("Frequency (Hz)"); ylabel("Normalized magnitude");
+title(sprintf("key4note: C4, f_0 = %.1f Hz, 5 harmonics with amplitudes 1/k", f0));
+legend("Measured spectrum", "Designed amplitude (1/k)");
+
+subplot(2,1,2);
+x = key5note(1, key, 1, fs);
+[f, mag] = mag_spectrum(x(1:first), fs);
+plot(f, mag / max(mag), "LineWidth", 1); hold on;
+stem((1:10)*f0, 1./(1:10).^2, "r", "filled", "LineStyle", "none");
+xlim([0 12*f0]); ylim([0 1.1]); grid on;
+xlabel("Frequency (Hz)"); ylabel("Normalized magnitude");
+title("key5note: 10 harmonics with amplitudes 1/k^2");
+legend("Measured spectrum", "Designed amplitude (1/k^2)");
+
+%% 4.4 Musical Tweaks: harmonic decay
+% key5note instead of key6note, the detuned strings of key6note beat
+% against each other and would mix into the decay curves
+fs = 44100;
+key = 40;
+f0 = 440 * 2^((key-49)/12);
+x = key5note(1, key, 3, fs);
+
+win_len = round(0.1*fs);        % 100 ms analysis window
+times = [0 0.25 0.5 1 2];       % window start times (s)
+colors = parula(numel(times)+1);
+
+figure
+ref = [];
+for i = 1:numel(times)
+    i0 = round(times(i)*fs) + 1;
+    seg = x(i0 : i0+win_len-1);
+    [f, mag] = mag_spectrum(seg, fs);
+    if isempty(ref), ref = max(mag); end   % normalize to the first window's peak
+    plot(f, 20*log10(mag/ref + 1e-12), "Color", colors(i,:), "LineWidth", 1.3); hold on;
+end
+xlim([0 11*f0]); ylim([-90 5]); grid on;
+xticks((1:10)*f0); xticklabels(compose("%d", round((1:10)*f0)));
+xlabel("Frequency (Hz)  [ticks at harmonics k \cdot f_0]");
+ylabel("Magnitude (dB, relative to the first window's peak)");
+title("key5note: C4 spectrum over time, higher harmonics decay faster");
+legend(compose("t = %.2f s", times), "Location", "northeast");
+
+%% 4.5 Programming Tips
+% Each version of the note builder has the same form
+% xx = key#note(X, keynum, dur, fs), so final_synth.m can use any of them
+% Chords are made by adding the signal vectors of the notes
+% final_synth(note_builder, fs) adds up every note of every voice
+% It loads bach_fugue.mat by default,
+% final_synth(note_builder, fs, "bach_fugue_short.mat") is for debugging
+% play_sound(xx, fs, "name.wav") plays the song and saves a wav file
+% Each version below adds one thing to the one before it:
+%   4.5.1 key2note: pure sinusoid
+%   4.5.2 key3note: + envelope
+%   4.5.3 key4note: + 5 harmonics
+%   4.5.4 key5note: 10 harmonics, each with its own decay
+%   4.5.5 key6note: + detuned strings, 44100 Hz, reverb
+%   4.5.6 key7note: + inharmonicity, two stage decay, hammer noise
+
+% Sound evaluation criteria
+% Poor: no bass notes, or treble and bass not synchronized, many wrong notes
+% OK: basic sinusoidal synthesis, including the bass, with only a few errors
+% Good: bass and treble in sync, few errors, one or two special features
+% Excellent: enjoyable sound, good use of extra features
+
+%% 4.5.1 key2note: pure sinusoids [LISTEN]
+fs = 11025;
+mm = final_synth(@key2note, fs);
+play_sound(mm, fs, "fugue_raw.wav");
+
+%% 4.5.1 key2note: waveform of the song (4d)
+% first measures only (bach_fugue_short.mat) so the plot is readable
+fs = 11025;
+mm = final_synth(@key2note, fs, "bach_fugue_short.mat");
+mm = mm / max(abs(mm));
+t = (0:length(mm)-1)/fs;
+note_starts = note_start_times("bach_fugue_short.mat", fs);
+
+figure("Position", [100 100 1200 400]);
+plot(t, mm); hold on;
+xline(note_starts, "k-", "LineWidth", 2);     % solid line at each note start
+xlabel("Time (s)"); ylabel("Amplitude");
+title("key2note: Fugue built from pure sinusoids (actual frequencies)");
+xlim([0 t(end)]); grid on;
+
+%% 4.5.1 key2note: a few periods of three notes (4d)
+fs = 11025;
+mm = final_synth(@key2note, fs, "bach_fugue_short.mat");
+mm = mm / max(abs(mm));
+t = (0:length(mm)-1)/fs;
+
+% start time (s), piano key number
+zooms = [0.30 52;
+         0.80 47;
+         4.02 43];
+note_names = ["C5", "G4", "D#4"];
+
+figure("Position", [100 100 1200 700]);
+for i = 1:size(zooms, 1)
+    subplot(size(zooms, 1), 1, i);
+    plot(t, mm, "LineWidth", 3);
+    fk = 440 * 2^((zooms(i,2)-49)/12);
+    xlim(zooms(i,1) + [0 0.008]); ylim([-0.6 0.6]); grid on;
+    xlabel("Time (s)"); ylabel("Amplitude");
+    title(sprintf("t = %.2f s: key %d (%s), f = %.1f Hz, period = %.2f ms", ...
+        zooms(i,1), zooms(i,2), note_names(i), fk, 1000/fk));
+end
+
+%% 4.5.1 key2note: transposed down for visibility (4d)
+% every note down 5 octaves (f / 32) so individual cycles are visible
+% timing, note lengths and relative pitch are unchanged
+fs = 11025;
+octaves_down = 5;
+slow_builder = @(X, keynum, dur, fs_) key2note(X, keynum - 12*octaves_down, dur, fs_);
+mm_slow = final_synth(slow_builder, fs, "bach_fugue_short.mat");
+mm_slow = mm_slow / max(abs(mm_slow));
+t_slow = (0:length(mm_slow)-1)/fs;
+note_starts = note_start_times("bach_fugue_short.mat", fs);
+
+figure("Position", [100 100 1600 450]);
+plot(t_slow, mm_slow, "LineWidth", 2); hold on;
+xline(note_starts, "k-", "LineWidth", 2);
+xlabel("Time (s)"); ylabel("Amplitude");
+title(sprintf("key2note: Fugue transposed down %d octaves (f / %d) for visibility", ...
+    octaves_down, 2^octaves_down));
+xlim([0 t_slow(end)]); ylim([-1.1 1.1]); grid on;
+
+%% 4.5.1 key2note: spectrogram (4e)
+% first 2 seconds, zoomed in on the notes
+fs = 11025;
+mm = final_synth(@key2note, fs);
+
+show_spectrogram(mm, fs, 512);
+xlim([0 2]); ylim([0 1500]);
+title("Spectrogram of the Fugue (key2note), first 2 seconds");
+
+%% 4.5.2 key3note: envelope [LISTEN]
+fs = 11025;
+mm = final_synth(@key3note, fs);
+play_sound(mm, fs, "fugue_envelope.wav");
+
+%% 4.5.3 key4note: 5 harmonics [LISTEN]
+fs = 11025;
+mm = final_synth(@key4note, fs);
+play_sound(mm, fs, "fugue_harmonics_5.wav");
+
+%% 4.5.4 key5note: 10 harmonics with their own decay [LISTEN]
+fs = 11025;
+mm = final_synth(@key5note, fs);
+play_sound(mm, fs, "fugue_harmonics.wav");
+
+%% 4.5.5 key6note: detuned strings [LISTEN]
+fs = 11025;
+mm = final_synth(@key6note, fs);
+play_sound(mm, fs, "fugue_detuning.wav");
+
+%% 4.5.5 key6note: higher sample rate [LISTEN]
+% at 11025 Hz Nyquist is about 5.5 kHz so the upper harmonics of the
+% higher notes were dropped, at 44100 Hz all 10 harmonics are kept
+fs = 44100;
+mm = final_synth(@key6note, fs);
+play_sound(mm, fs, "fugue_sample_rate.wav");
+
+%% 4.5.5 key6note: higher sample rate with reverb [LISTEN]
+fs = 44100;
+mm = final_synth(@key6note, fs);
+mm_rev = add_reverb(mm, fs);
+play_sound(mm_rev, fs, "fugue_reverb.wav");
+##### SOURCE END #####
+-->
+</body>
+</html>

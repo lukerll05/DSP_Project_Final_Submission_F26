@@ -1,0 +1,441 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>Lab 4 - Question 2 - Tate Abercrombie</title>
+<meta name="generator" content="MATLAB 24.2">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-12-11">
+<meta name="DC.source" content="Q2.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h1>Lab 4 - Question 2 - Tate Abercrombie</h1>
+<!--introduction-->
+<!--/introduction-->
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">2 Pre-Lab</a>
+</li>
+<li>
+<a href="#2">2.1 Theory of Sampling</a>
+</li>
+<li>
+<a href="#3">2.2 D to A Conversion</a>
+</li>
+<li>
+<a href="#4">2.2a)</a>
+</li>
+<li>
+<a href="#5">2.2b)</a>
+</li>
+<li>
+<a href="#6">2.2c)</a>
+</li>
+<li>
+<a href="#7">2.2d)</a>
+</li>
+<li>
+<a href="#8">2.2e)</a>
+</li>
+<li>
+<a href="#9">2.3 Structures in Matlab</a>
+</li>
+<li>
+<a href="#10">2.4 Debugging Skills</a>
+</li>
+<li>
+<a href="#11">2.5 Piano Keyboard</a>
+</li>
+</ul>
+</div>
+<h2 id="1">2 Pre-Lab</h2>
+<p>The signals will be played through a loudspeaker, so the digital samples need to be converted to a voltage waveform</p>
+<h2 id="2">2.1 Theory of Sampling</h2>
+<p>Synthesized music must be transformed into a real voltage waveform x(t) ==&gt; x[n] = x(n*T_s) ==&gt; y(t) sampling rate f_s = 1/T_s</p>
+<pre class="codeinput">
+<span class="comment">% sampling theorem says { f_s &gt; 2*f_max } for the reconstructed signal to</span>
+<span class="comment">% be equal to the input signal</span>
+</pre>
+<h2 id="3">2.2 D to A Conversion</h2>
+<p>We will assume the computer's sound system is a perfect DA/AD converter The sampling rate should correspond to the DA hardware being used soundsc(xx, fs) will play sounds f_s can be 11025 or 8000 samples/sec</p>
+<h2 id="4">2.2a)</h2>
+<pre class="codeinput">
+<span class="comment">% Wave params</span>
+fs = 11025; L =0.5;
+A1 = 100; w1 = 2*pi*800; phi1 = -pi/3;
+
+<span class="comment">% Create the signal &amp; play it</span>
+x1 = syn_sin(fs, L, A1, w1, phi1);
+play_sound(x1, fs);
+</pre>
+<h2 id="5">2.2b)</h2>
+<p>Wave params</p>
+<pre class="codeinput">fs = 11025; L = 0.8;
+A2 = 80; w2 = 2*pi*1200; phi2 = pi/4;
+x2 = syn_sin(fs, L, A2, w2, phi2);
+play_sound(x2, fs);
+
+<span class="comment">% This signal is longer with a higher pitch</span>
+</pre>
+<h2 id="6">2.2c)</h2>
+<p>Wave params</p>
+<pre class="codeinput">fs = 11025;
+x1 = syn_sin(fs, 0.5, 100, 2*pi*800, -pi/3);
+x2 = syn_sin(fs, 0.8, 80, 2*pi*1200, pi/4);
+
+<span class="comment">% Concatenate the two signals with a delay of 0.1 sec</span>
+<span class="comment">% N samples = 0.1 sec * fs samples/sec</span>
+N = round(0.1 * fs);
+xx = [x1, zeros(1,N), x2];
+play_sound(xx, fs);
+</pre>
+<h2 id="7">2.2d)</h2>
+<p>Wave params</p>
+<pre class="codeinput">fs = 11025;
+x1 = syn_sin(fs, 0.5, 100, 2*pi*800, -pi/3);
+x2 = syn_sin(fs, 0.8, 80, 2*pi*1200, pi/4);
+N = round(0.1 * fs);
+xx = [x1, zeros(1,N), x2];
+
+<span class="comment">% Plot the concatenated signal</span>
+tt = (1/11025)*(1:length(xx));
+plot( tt, xx );
+title(<span class="string">"Concatenated Signal"</span>);
+xlabel(<span class="string">"Time (s)"</span>);
+ylabel(<span class="string">"Amplitude"</span>);
+</pre>
+<img vspace="5" hspace="5" src="Q2_01.png" alt=""> <h2 id="8">2.2e)</h2>
+<p>Wave params</p>
+<pre class="codeinput">fs = 11025;
+x1 = syn_sin(fs, 0.5, 100, 2*pi*800, -pi/3);
+x2 = syn_sin(fs, 0.8, 80, 2*pi*1200, pi/4);
+N = round(0.1 * fs);
+xx = [x1, zeros(1,N), x2];
+
+fs = 22050;
+play_sound(xx, fs);
+
+<span class="comment">% Using a higher sampling rate, the pitch is higher and the duration is</span>
+<span class="comment">% shorter. This is because the samples per second that the D-A expects is</span>
+<span class="comment">% twice as high as we previously had. It will use more of our samples in a</span>
+<span class="comment">% second, which squashes the entire signal over time, resulting in a higher</span>
+<span class="comment">% pitch and shorter duration.</span>
+</pre>
+<h2 id="9">2.3 Structures in Matlab</h2>
+<p>Run this program</p>
+<pre class="codeinput">clear <span class="string">x</span>
+x.Amp = 7;
+x.phase = -pi/2;
+x.freq = 100;
+x.fs = 11025
+x.timeInterval = 0:(1/x.fs):0.05;
+x.values = x.Amp*cos(2*pi*(x.freq)*(x.timeInterval) + x.phase);
+x.name = <span class="string">'My Signal'</span>;
+x <span class="comment">%---- echo the contents of the structure "x"</span>
+plot( x.timeInterval, x.values )
+title( x.name )
+xlabel(<span class="string">"Time (s)"</span>);
+ylabel(<span class="string">"Amplitude"</span>);
+</pre>
+<pre class="codeoutput">
+x = 
+
+  struct with fields:
+
+      Amp: 7
+    phase: -1.5708
+     freq: 100
+       fs: 11025
+
+
+x = 
+
+  struct with fields:
+
+             Amp: 7
+           phase: -1.5708
+            freq: 100
+              fs: 11025
+    timeInterval: [0 9.0703e-05 1.8141e-04 2.7211e-04 &hellip; ] (1&times;552 double)
+          values: [4.2863e-16 0.3987 0.7961 1.1910 1.5819 &hellip; ] (1&times;552 double)
+            name: 'My Signal'
+
+</pre>
+<img vspace="5" hspace="5" src="Q2_02.png" alt=""> <h2 id="10">2.4 Debugging Skills</h2>
+<p>Find the error(s) in coscos.m with the debugger dbstop if error, look at the vectors, check sizes with size() or whos</p>
+<pre class="codeinput">
+<span class="comment">% The second time vector used 1/f2 instead of 1/fs, so the sizes differ</span>
+fs = 20; dur = 1; f2 = 3;
+t1 = 0:(1/fs):dur;
+t2 = 0:(1/f2):dur;
+size(t1)
+size(t2)
+
+<span class="comment">% This is the error the debugger stops on</span>
+<span class="keyword">try</span>
+    bad = cos(2*pi*2*t1) .* cos(2*pi*f2*t2);
+<span class="keyword">catch</span> err
+    disp(err.message)
+<span class="keyword">end</span>
+
+<span class="comment">% Fixed coscos.m</span>
+[xn,tn] = coscos(2,3,20,1);
+
+plot(tn, xn)
+title(<span class="string">"coscos(2, 3, 20, 1)"</span>);
+xlabel(<span class="string">"Time (s)"</span>);
+ylabel(<span class="string">"Amplitude"</span>);
+</pre>
+<pre class="codeoutput">
+ans =
+
+     1    21
+
+
+ans =
+
+     1     4
+
+Arrays have incompatible sizes for this operation.
+</pre>
+<img vspace="5" hspace="5" src="Q2_03.png" alt=""> <h2 id="11">2.5 Piano Keyboard</h2>
+<p>Each octave has 12 notes, the ratio between notes is 2^(1/12) A4 is key 49 = 440 Hz, middle C is key 40 f = 440 * 2^((key - 49)/12)</p>
+<pre class="codeinput">middle_c = 440 * 2^((40-49)/12)
+e_flat = 440 * 2^((43-49)/12)
+
+<span class="comment">% G is about 1.5 times C but not exactly (well-tempered)</span>
+fifth = (440 * 2^((47-49)/12)) / middle_c
+</pre>
+<pre class="codeoutput">
+middle_c =
+
+  261.6256
+
+
+e_flat =
+
+  311.1270
+
+
+fifth =
+
+    1.4983
+
+</pre>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2024b</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% Lab 4 - Question 2 - Tate Abercrombie
+
+%% 2 Pre-Lab
+% The signals will be played through a loudspeaker, so the digital samples
+% need to be converted to a voltage waveform
+
+%% 2.1 Theory of Sampling
+% Synthesized music must be transformed into a real voltage waveform
+% x(t)  ==>  x[n] = x(n*T_s)  ==>  y(t)
+% sampling rate f_s = 1/T_s
+
+% sampling theorem says { f_s > 2*f_max } for the reconstructed signal to
+% be equal to the input signal
+
+%% 2.2 D to A Conversion
+% We will assume the computer's sound system is a perfect DA/AD converter
+% The sampling rate should correspond to the DA hardware being used
+% soundsc(xx, fs) will play sounds
+% f_s can be 11025 or 8000 samples/sec
+
+%% 2.2a)
+
+% Wave params
+fs = 11025; L =0.5;
+A1 = 100; w1 = 2*pi*800; phi1 = -pi/3;
+
+% Create the signal & play it
+x1 = syn_sin(fs, L, A1, w1, phi1);
+play_sound(x1, fs);
+
+%% 2.2b)
+% Wave params
+fs = 11025; L = 0.8;
+A2 = 80; w2 = 2*pi*1200; phi2 = pi/4;
+x2 = syn_sin(fs, L, A2, w2, phi2);
+play_sound(x2, fs);
+
+% This signal is longer with a higher pitch
+
+%% 2.2c)
+% Wave params
+fs = 11025;
+x1 = syn_sin(fs, 0.5, 100, 2*pi*800, -pi/3);
+x2 = syn_sin(fs, 0.8, 80, 2*pi*1200, pi/4);
+
+% Concatenate the two signals with a delay of 0.1 sec
+% N samples = 0.1 sec * fs samples/sec
+N = round(0.1 * fs);
+xx = [x1, zeros(1,N), x2];
+play_sound(xx, fs);
+
+%% 2.2d)
+% Wave params
+fs = 11025;
+x1 = syn_sin(fs, 0.5, 100, 2*pi*800, -pi/3);
+x2 = syn_sin(fs, 0.8, 80, 2*pi*1200, pi/4);
+N = round(0.1 * fs);
+xx = [x1, zeros(1,N), x2];
+
+% Plot the concatenated signal
+tt = (1/11025)*(1:length(xx));
+plot( tt, xx );
+title("Concatenated Signal");
+xlabel("Time (s)");
+ylabel("Amplitude");
+
+%% 2.2e)
+% Wave params
+fs = 11025;
+x1 = syn_sin(fs, 0.5, 100, 2*pi*800, -pi/3);
+x2 = syn_sin(fs, 0.8, 80, 2*pi*1200, pi/4);
+N = round(0.1 * fs);
+xx = [x1, zeros(1,N), x2];
+
+fs = 22050;
+play_sound(xx, fs);
+
+% Using a higher sampling rate, the pitch is higher and the duration is
+% shorter. This is because the samples per second that the D-A expects is
+% twice as high as we previously had. It will use more of our samples in a
+% second, which squashes the entire signal over time, resulting in a higher
+% pitch and shorter duration.
+
+%% 2.3 Structures in Matlab
+% Run this program
+clear x
+x.Amp = 7;
+x.phase = -pi/2;
+x.freq = 100;
+x.fs = 11025
+x.timeInterval = 0:(1/x.fs):0.05;
+x.values = x.Amp*cos(2*pi*(x.freq)*(x.timeInterval) + x.phase);
+x.name = 'My Signal';
+x %REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH echo the contents of the structure "x"
+plot( x.timeInterval, x.values )
+title( x.name )
+xlabel("Time (s)");
+ylabel("Amplitude");
+
+%% 2.4 Debugging Skills
+% Find the error(s) in coscos.m with the debugger
+% dbstop if error, look at the vectors, check sizes with size() or whos
+
+% The second time vector used 1/f2 instead of 1/fs, so the sizes differ
+fs = 20; dur = 1; f2 = 3;
+t1 = 0:(1/fs):dur;
+t2 = 0:(1/f2):dur;
+size(t1)
+size(t2)
+
+% This is the error the debugger stops on
+try
+    bad = cos(2*pi*2*t1) .* cos(2*pi*f2*t2);
+catch err
+    disp(err.message)
+end
+
+% Fixed coscos.m
+[xn,tn] = coscos(2,3,20,1);
+
+plot(tn, xn)
+title("coscos(2, 3, 20, 1)");
+xlabel("Time (s)");
+ylabel("Amplitude");
+
+%% 2.5 Piano Keyboard
+% Each octave has 12 notes, the ratio between notes is 2^(1/12)
+% A4 is key 49 = 440 Hz, middle C is key 40
+% f = 440 * 2^((key - 49)/12)
+
+middle_c = 440 * 2^((40-49)/12)
+e_flat = 440 * 2^((43-49)/12)
+
+% G is about 1.5 times C but not exactly (well-tempered)
+fifth = (440 * 2^((47-49)/12)) / middle_c
+
+##### SOURCE END #####
+-->
+</body>
+</html>
